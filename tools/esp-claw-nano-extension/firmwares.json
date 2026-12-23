@@ -1,0 +1,22 @@
+{
+  "firmwares": [
+    {
+      "id": "esp-claw-expression-screen-v1.0.0",
+      "version": "1.0.0",
+      "date": "2026-12-23",
+      "note": "首版：ESP-Claw 表情屏首页（内置 5 个核心表情，SD 可扩至 21 个）、AI 可调用 eyes 表情、圆角照片预览",
+      "note_en": "First release: ESP-Claw Expression Screen home (5 built in, 21 with the SD pack), Agent-callable eyes, rounded photo preview",
+      "note_zh": "首版：ESP-Claw 表情屏首页（内置 5 个核心表情，SD 可扩至 21 个）、AI 可调用 eyes 表情、圆角照片预览",
+      "flashMode": "dio",
+      "flashFreq": "80m",
+      "flashSize": "16MB",
+      "eraseAll": true,
+      "segments": [
+        {
+          "file": "firmwares/esp-claw-nano-extension-1.0.0.bin",
+          "address": 0
+        }
+      ]
+    }
+  ]
+}

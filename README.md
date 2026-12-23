@@ -144,3 +144,4 @@ import { WebSerialTransport } from "../../vendor/webserial-flasher/transport/Web
 | AI Camera 固件烧录 | 1.5.4 | AI Camera（ESP32-CAM，专用烧录器） |
 | ESP32 DEV Board 固件烧录 | 1.0.0 | O3402V10 ESP32 DEV Board（ESP32-WROVER-E，4MB；出厂测试固件） |
 | 串口监视器 | — | 任意 USB 串口设备（Web Serial） |
+| ESP-Claw 表情屏 | 1.0.0 | SunFounder Nano ESP32 Extension（ESP32-S3，16MB Flash / 8MB PSRAM） |

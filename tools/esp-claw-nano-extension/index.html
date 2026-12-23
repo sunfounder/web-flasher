@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP-Claw Expression Screen Firmware Flash</title>
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../favicon.png">
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,"Microsoft YaHei",sans-serif;background:#f4f6f8;margin:0;padding:36px 16px 60px;color:#222;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto}
+  .card{background:#fff;border:1px solid #e4e8ec;border-radius:14px;box-shadow:0 2px 12px rgba(16,32,48,.06);padding:26px}
+  .hero{display:flex;align-items:center;gap:18px;margin-bottom:16px}
+  .eye{width:112px;height:112px;flex:0 0 auto;border-radius:20px;background:#050c09;overflow:hidden;padding:0;border:0;cursor:pointer}
+  .eye img{display:block;width:100%;height:100%;object-fit:contain}
+  .hero h2{margin:0 0 5px;font-size:27px;line-height:1.2}
+  .hero .ver{color:#77828e;font-size:13px;margin:0}
+  .lede{color:#465361;font-size:14px;margin:0 0 12px}
+  h2{margin:0 0 6px;font-size:22px}
+  .ver{color:#77828e;font-size:13px;margin:0 0 18px}
+  ol{line-height:1.85;padding-left:22px;margin:0 0 6px}
+  ol li{margin-bottom:2px}
+  .warn{color:#a11;font-size:13px;margin:12px 0 0;line-height:1.7}
+  label{font-weight:700;display:block;margin:18px 0 5px;font-size:14px}
+  select{font-size:16px;padding:8px;width:100%;border:1px solid #bbb;border-radius:6px;background:#fff}
+  .info{background:#f4f6f8;border-radius:8px;padding:9px 12px;font-size:13px;color:#333;margin-top:8px;line-height:1.7;white-space:pre-wrap}
+  button.go{font-size:17px;padding:12px 24px;border:0;border-radius:8px;cursor:pointer;background:#00a04f;color:#fff;margin-top:14px}
+  button.go:disabled{opacity:.5;cursor:not-allowed}
+  .bar{height:14px;background:#eee;border-radius:7px;overflow:hidden;margin:16px 0 10px}
+  #bar{height:100%;width:0%;background:#00a04f;transition:width .15s}
+  #st{font-size:14px;min-height:22px;white-space:pre-wrap}
+  .notice{display:none;color:#a11;font-size:13px;margin-top:10px}
+  .console{margin:14px 0 0}
+  .console .tools{display:flex;gap:8px;margin-bottom:7px}
+  .console .tools button{font-size:13px;padding:6px 12px;border:1px solid #ccd3da;background:#fff;border-radius:6px;cursor:pointer}
+  .console .tools button:hover{background:#f4f7f9}
+  #out{background:#111;color:#d8e0d8;font:13px/1.55 Consolas,"Courier New",monospace;height:280px;overflow:auto;padding:10px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;margin:0}
+  .faq{background:#fff;border:1px solid #e4e8ec;border-radius:14px;box-shadow:0 2px 12px rgba(16,32,48,.06);padding:18px 26px 8px;margin:18px 0 0}
+  .faq h3{font-size:15px;margin:0 0 6px;color:#41505f}
+  details{border-top:1px solid #eceff2;padding:10px 0}
+  details summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{color:#555;font-size:14px;margin:8px 0 0;line-height:1.7}
+  details p b{color:#333}
+  .fine{font-size:12.5px;color:#6a7682;margin:10px 0 0}
+  .sdlink{display:inline-block;border:1px solid #b9dfc7;background:#f0faf4;border-radius:9px;padding:10px 14px;color:#146b3d;text-decoration:none;font-weight:700;font-size:14px;margin:12px 0 0}
+  .sdlink:hover{background:#e3f6ea}
+  .eyes-grid{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+  .eye-pick{display:flex;align-items:center;gap:6px;border:1px solid #d6dde4;background:#fff;border-radius:999px;padding:3px 10px 3px 4px;cursor:pointer;font-size:12px;color:#334}
+  .eye-pick img{width:28px;height:28px;border-radius:50%;background:#050c09}
+  .eye-pick:hover{border-color:#00a04f}
+  .eye-pick.active{border-color:#00a04f;background:#effaf4;font-weight:700}
+  .lang-toggle{position:fixed;top:16px;right:16px;z-index:999;background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;color:#1e293b}
+  .lang-toggle:hover{background:#00a04f;color:#fff;border-color:#00a04f}
+  .foot{color:#6a7682;font-size:12px;margin:16px 0 0;text-align:center}
+  @media(max-width:480px){body{padding-top:28px}.card{padding:20px}.hero{gap:12px}.hero h2{font-size:22px}.eye{width:88px;height:88px}}
+</style>
+</head>
+<body>
+<button class="lang-toggle" id="langToggle" onclick="toggleLang()">中文</button>
+
+<div class="wrap">
+<div class="card">
+  <div class="hero">
+    <button class="eye" id="eyeBtn" type="button" aria-label="Change expression preview"><img id="eyeImg" src="assets/eyes/happy.gif" width="112" height="112" alt="ESP-Claw expression screen preview"></button>
+    <div>
+      <h2 data-en="ESP-Claw Expression Screen" data-zh="ESP-Claw 表情屏"></h2>
+      <p class="ver" data-en="SunFounder Nano ESP32 Extension &middot; ESP32-S3 &middot; 16MB flash / 8MB PSRAM &middot; merged image from 0x0" data-zh="SunFounder Nano ESP32 Extension &middot; ESP32-S3 &middot; 16MB Flash / 8MB PSRAM &middot; 整包镜像，从 0x0 烧录"></p>
+    </div>
+  </div>
+
+  <p class="lede" data-en="An ESP-Claw example firmware for the SunFounder Nano ESP32 Extension. The default home screen is an animated expression display: the Agent can switch faces, and after it takes a photo the photo appears in a rounded card above the smaller eyes until your next question." data-zh="给 SunFounder Nano ESP32 Extension 的 ESP-Claw 示例固件：默认首页是一个会动的表情屏，Agent 可以切换表情；拍完照后照片会显示在上方的圆角预览里，眼睛自动缩小让到下方，下次提问时消失。"></p>
+
+  <ol>
+    <li data-en="Connect the <b>Nano ESP32 Extension</b> to your computer with a USB data cable. Close any serial monitor or other program that holds the port." data-zh="用 USB 数据线把 <b>Nano ESP32 Extension</b> 连到电脑；关掉占用串口的串口监视器或其他程序。"></li>
+    <li data-en="Choose the firmware version below and check the parameters shown." data-zh="在下面选择固件版本，确认显示的烧录参数。"></li>
+    <li data-en="Click <b>Connect &amp; Flash</b> and choose the board's USB serial port in the browser dialog. Use Chrome or Edge." data-zh="点 <b>连接并烧录</b>，在浏览器弹窗里选板子的串口。请用 Chrome 或 Edge。"></li>
+    <li data-en="When it reaches 100%, the board restarts and this page opens the serial log. If the screen stays dark, unplug the USB cable and connect it again to start normally." data-zh="到 100% 后板子会重启，本页会打开串口日志。若屏幕还是黑的，拔下 USB 再插上即可正常启动。"></li>
+  </ol>
+
+  <p class="warn" data-en="This is a full 16MB image written from 0x0. It overwrites the NVS area: saved Wi-Fi and LLM settings are cleared and must be configured again after flashing. Use it only with the SunFounder Nano ESP32 Extension - do not flash this image to other ESP32 boards." data-zh="这是从 0x0 开始的 16MB 整包镜像，会覆盖 NVS 区：板子原有的 Wi‑Fi、LLM 等配置会被清除，刷完需要重新配置。只适用于 SunFounder Nano ESP32 Extension，不要刷到其他 ESP32 板。"></p>
+
+  <label for="fw" data-en="Firmware version" data-zh="选择固件版本"></label>
+  <select id="fw"></select>
+  <div class="info" id="fwinfo"></div>
+
+  <button class="go" id="go" data-en="Connect &amp; Flash" data-zh="连接并烧录"></button>
+  <p class="notice" id="notice" data-en="This page needs Web Serial. Please open it in Chrome or Edge on a computer." data-zh="本页需要 Web Serial 支持，请在电脑上用 Chrome 或 Edge 打开。"></p>
+  <div class="bar"><div id="bar"></div></div>
+  <div id="st"></div>
+
+  <div class="console">
+    <div class="tools">
+      <button id="dl" data-en="Download log" data-zh="下载日志"></button>
+      <button id="clr" data-en="Clear" data-zh="清空"></button>
+    </div>
+    <pre id="out"></pre>
+  </div>
+
+  <details id="eyeDetails">
+    <summary data-en="Preview the expression set (21 GIFs) and get the SD pack" data-zh="预览 21 个表情，下载 SD 表情包"></summary>
+    <p data-en="Click an expression to preview it. The firmware ships with five core expressions (neutral, thinking, happy, sad, sleepy); the ZIP below adds the full set of 21. Extract its otto_emoji folder to the root of the microSD card." data-zh="点一个表情就能预览。固件自带 5 个核心表情（neutral、thinking、happy、sad、sleepy）；下面这个 ZIP 是完整 21 个。解压后把 otto_emoji 文件夹放到 microSD 卡根目录即可。"></p>
+    <div class="eyes-grid" id="eyesGrid"></div>
+    <a class="sdlink" href="downloads/esp-claw-expression-sd-1.0.0.zip" download data-en="Download SD expression pack (747 KB) ↓" data-zh="下载 SD 表情包（747 KB）↓"></a>
+  </details>
+</div>
+
+<div class="faq">
+  <h3 data-en="FAQ" data-zh="常见问题"></h3>
+  <details>
+    <summary data-en="No serial port dialog appears" data-zh="没有弹出串口列表"></summary>
+    <p data-en="Use Chrome or Edge on a computer and open this page over HTTPS. Close any serial monitor, Arduino IDE or idf.py monitor that is already using the board. On Windows the board usually appears as &quot;USB Serial Device&quot; with the VID_303A USB JTAG/serial debug unit; pick its COM port." data-zh="请在电脑上用 Chrome 或 Edge，并从 HTTPS 打开本页。关掉正在占用板子的串口监视器、Arduino IDE 或 idf.py monitor。Windows 下板子通常是 &quot;USB 串行设备&quot;（VID_303A USB JTAG/serial debug unit），选它对应的 COM 口。"></p>
+  </details>
+  <details>
+    <summary data-en="The flash fails to connect" data-zh="烧录失败，提示连不上"></summary>
+    <p data-en="Check that you selected the board's own port and that the cable carries data. Unplug the USB cable, reconnect the board and click Connect &amp; Flash again. Make sure no other program is using the port." data-zh="确认选的是板子对应的串口，并且用的是数据线。拔下 USB 重新插好板子，再点一次连接并烧录；确认没有其他程序占用这个串口。"></p>
+  </details>
+  <details>
+    <summary data-en="The screen is dark after flashing" data-zh="烧完后屏幕是黑的"></summary>
+    <p data-en="Unplug the USB cable and reconnect it. First boot can take a few seconds. If the screen is still dark, flash again and keep the cable connected until it reaches 100%." data-zh="拔下 USB 再插上。首次启动可能需要几秒钟。若还是黑屏，请重新烧录并保持连接直到 100%。"></p>
+  </details>
+  <details>
+    <summary data-en="Where did my Wi-Fi and LLM settings go?" data-zh="原来的 Wi-Fi / LLM 配置呢？"></summary>
+    <p data-en="The merged 16MB image erases NVS. Network and model settings must be configured again through the device's setup flow after flashing." data-zh="16MB 整包镜像会清空 NVS。刷完以后，Wi‑Fi、模型等配置需要按设备的首次配置流程重新设置。"></p>
+  </details>
+  <details>
+    <summary data-en="How do I get all 21 expressions?" data-zh="怎么用上全部 21 个表情？"></summary>
+    <p data-en="The firmware has five core expressions built in: neutral, thinking, happy, sad and sleepy. For the rest, download the SD expression pack, extract its otto_emoji folder to the root of a microSD card and insert the card." data-zh="固件内置 5 个核心表情：neutral、thinking、happy、sad、sleepy。其余的下载 SD 表情包，把它里面的 otto_emoji 文件夹放到 microSD 卡根目录，插入卡即可。"></p>
+  </details>
+  <details>
+    <summary data-en="What does &quot;Otto&quot; refer to?" data-zh="页面上提到的 Otto 是什么？"></summary>
+    <p data-en="The product name of this firmware is <b>ESP-Claw Expression Screen</b>. The 21 animation GIFs come from the MIT-licensed <a href='https://github.com/txp666/otto-emoji-gif-component' target='_blank' rel='noopener'>txp666/otto-emoji-gif-component</a>; Otto is only the name of that original art pack." data-zh="这个固件的产品名是 <b>ESP-Claw 表情屏</b>。21 个表情动画来自 MIT 许可的 <a href='https://github.com/txp666/otto-emoji-gif-component' target='_blank' rel='noopener'>txp666/otto-emoji-gif-component</a>；Otto 只是那套原始素材包的名字。"></p>
+  </details>
+</div>
+<p class="foot" data-en="Source: sunfounder/esp-claw fork, feat/nano-esp32-extension (869b8dc)." data-zh="源码：sunfounder/esp-claw fork，feat/nano-esp32-extension 分支（869b8dc）。"></p>
+</div>
+
+<script>
+function getLang() {
+  var params = new URLSearchParams(window.location.search);
+  var urlLang = params.get("lang");
+  if (urlLang === "zh" || urlLang === "en") return urlLang;
+  var userLang = navigator.language || navigator.userLanguage || "en";
+  return userLang.toLowerCase().startsWith("zh") ? "zh" : "en";
+}
+function toggleLang() {
+  var url = new URL(window.location);
+  url.searchParams.set("lang", getLang() === "zh" ? "en" : "zh");
+  window.location.href = url.toString();
+}
+var LANG = getLang();
+function T(en, zh) { return LANG === "zh" ? zh : en; }
+function el(id){ return document.getElementById(id); }
+</script>
+
+<script type="module">
+import { ESPLoader, Transport } from "../../vendor/esptool-js-bundle.js";
+
+const sel = el("fw"), infoEl = el("fwinfo"), go = el("go"), bar = el("bar"), st = el("st"), out = el("out"), notice = el("notice");
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+function write(text){ if(!text) return; out.appendChild(document.createTextNode(text)); out.scrollTop = out.scrollHeight; }
+function line(text){ write(text + "\n"); }
+function status(text){ st.textContent = text || ""; }
+const terminal = { clean(){}, writeLine: d => line(d), write: d => write(d) };
+
+let LIST = [];
+let port = null;
+let monitorReader = null;
+let monitoring = false;
+
+/* ---------- open the serial log after flashing ---------- */
+async function startMonitor(port){
+  await port.open({ baudRate: 115200 });
+  monitoring = true;
+  monitorReader = port.readable.getReader();
+  line(T("\n--- serial open at 115200 ---", "\n--- 串口已打开（115200）---"));
+  const decoder = new TextDecoder("utf-8", { fatal: false });
+  try {
+    for (;;){
+      const res = await monitorReader.read();
+      if (res.done || !monitoring) break;
+      if (res.value && res.value.length) write(decoder.decode(res.value, { stream: true }));
+    }
+  } catch (e) { /* port closed or device unplugged */ }
+  finally { try { monitorReader.releaseLock(); } catch (e) {} monitorReader = null; }
+}
+
+async function stopMonitor(port){
+  monitoring = false;
+  const r = monitorReader;
+  if (r) { try { await r.cancel(); } catch (e) {} }
+  await sleep(60);
+  try { if (port) await port.close(); } catch (e) {}
+  monitorReader = null;
+}
+
+async function loadList(){
+  const resp = await fetch("./firmwares.json", { cache: "no-store" });
+  if (!resp.ok) throw new Error(T("HTTP ", "读取固件清单失败 HTTP ") + resp.status);
+  LIST = (await resp.json()).firmwares || [];
+  if (!LIST.length) throw new Error(T("empty firmware list", "固件清单为空"));
+  sel.innerHTML = "";
+  for (const fw of LIST){
+    const o = document.createElement("option");
+    o.value = LIST.indexOf(fw);
+    o.textContent = "v" + fw.version + (fw.date ? " (" + fw.date + ")" : "");
+    sel.appendChild(o);
+  }
+  showInfo();
+}
+function showInfo(){
+  const fw = LIST[+sel.value];
+  if (!fw) return;
+  const note = T(fw.note_en || fw.note || "", fw.note_zh || fw.note || "");
+  infoEl.textContent = T("Version: ", "版本：") + fw.version + (fw.date ? " (" + fw.date + ")" : "") + "\n"
+    + T("Flash settings: ", "烧录参数：") + (fw.flashMode || "dio") + " / " + (fw.flashFreq || "80m") + " / " + (fw.flashSize || "16MB")
+    + T(" · erase flash first · one 16MB segment", " · 先整片擦除 · 1 段 16MB 镜像") + "\n"
+    + T("Image: ", "镜像：") + fw.segments[0].file + "\n"
+    + (note ? T("Notes: ", "说明：") + note : "");
+}
+sel.addEventListener("change", showInfo);
+
+el("clr").addEventListener("click", () => { out.textContent = ""; });
+el("dl").addEventListener("click", () => {
+  const d = new Date(), p = (v) => String(v).padStart(2, "0");
+  const stamp = d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([out.textContent], { type: "text/plain;charset=utf-8" }));
+  a.download = "esp-claw-flash-" + stamp + ".txt";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+});
+
+go.addEventListener("click", async () => {
+  go.disabled = true;
+  bar.style.width = "0%";
+  out.textContent = "";
+  try {
+    const fw = LIST[+sel.value];
+    if (!fw) throw new Error(T("Pick a firmware version first.", "请先选择固件版本"));
+    if (!navigator.serial) throw new Error(T("This page needs Web Serial. Please open it in Chrome or Edge on a computer.",
+      "本页需要 Web Serial 支持，请在电脑上用 Chrome 或 Edge 打开。"));
+
+    if (monitoring) await stopMonitor(port);
+    if (!port){
+      status(T("Choose the board's serial port in the dialog...", "请在弹窗里选择板子对应的串口…"));
+      port = await navigator.serial.requestPort();
+    }
+
+    status(T("Connecting to the board...", "正在连接板子…"));
+    line(T("Connecting...", "正在连接…"));
+    const baud = 921600;
+    line(T("Target speed: 921600 baud", "目标速率：921600 baud"));
+    const loader = new ESPLoader({ transport: new Transport(port, true), baudrate: baud, terminal });
+    await loader.main();
+
+    status(T("Reading firmware file...", "正在读取固件文件…"));
+    const segs = [];
+    for (const s of fw.segments){
+      const resp = await fetch(s.file, { cache: "no-store" });
+      if (!resp.ok) throw new Error(T("firmware file failed: HTTP ", "固件文件读取失败 HTTP ") + resp.status + ": " + s.file);
+      segs.push({ data: new Uint8Array(await resp.arrayBuffer()), address: s.address });
+    }
+
+    line(T("Writing flash, do not unplug...", "正在写入 Flash，不要拔线…"));
+    await loader.writeFlash({
+      fileArray: segs,
+      flashMode: fw.flashMode || "dio",
+      flashFreq: fw.flashFreq || "80m",
+      flashSize: fw.flashSize || "16MB",
+      eraseAll: fw.eraseAll !== false,
+      compress: true,
+      reportProgress: (fi, w, t) => {
+        const p = Math.round(w / t * 100);
+        bar.style.width = p + "%";
+        status(T("Writing... ", "写入中… ") + p + "%");
+      },
+    });
+    bar.style.width = "100%";
+    line(T("Flash written successfully.", "固件写入完成。"));
+
+    try { await loader.after("hard_reset"); } catch (e) { /* USB-Serial-JTAG may drop before this returns */ }
+    try { await loader.transport.disconnect(); } catch (e) {}
+    status(T("Done - opening the serial port...", "烧录完成，正在打开串口…"));
+    line(T("Flash done. Opening the serial port so you can watch the board boot.", "烧录完成。正在打开串口，可以直接看板子启动日志。"));
+    await sleep(300);
+    try {
+      await startMonitor(port);
+      status(T("Done - firmware flashed, serial port open.", "完成——固件已烧录，串口已打开。"));
+    } catch (e) {
+      status(T("Flashed, but the serial port could not be opened: ", "已烧录完成，但串口打不开：") + (e && e.message ? e.message : e));
+    }
+  } catch (e) {
+    status(T("Failed: ", "失败：") + (e && e.message ? e.message : e));
+    line(String(e && e.stack || e));
+  } finally {
+    go.disabled = false;
+  }
+});
+
+loadList().catch(e => { status(T("Failed: ", "失败：") + e.message); line(String(e && e.message || e)); });
+
+const EYES = ["neutral","happy","laughing","funny","sad","angry","crying","loving","embarrassed","surprised","shocked","thinking","winking","cool","relaxed","delicious","kissy","confident","sleepy","silly","confused"];
+let eyeIndex = 1;
+function showEye(name){
+  el("eyeImg").src = "assets/eyes/" + name + ".gif";
+  eyeIndex = EYES.indexOf(name);
+  document.querySelectorAll(".eye-pick").forEach(b => b.classList.toggle("active", b.dataset.eye === name));
+}
+EYES.forEach(name => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "eye-pick"; b.dataset.eye = name;
+  b.innerHTML = '<img loading="lazy" src="assets/eyes/' + name + '.gif" alt=""><span>' + name + '</span>';
+  b.addEventListener("click", () => showEye(name));
+  el("eyesGrid").appendChild(b);
+});
+el("eyeBtn").addEventListener("click", () => showEye(EYES[(eyeIndex + 1) % EYES.length]));
+showEye("happy");
+</script>
+
+<script>
+(function () {
+  document.documentElement.lang = LANG === "zh" ? "zh-CN" : "en";
+  document.title = T("ESP-Claw Expression Screen Firmware Flash", "ESP-Claw 表情屏 固件烧录");
+  document.querySelectorAll("[data-en][data-zh]").forEach(function (el) {
+    el.innerHTML = LANG === "zh" ? el.getAttribute("data-zh") : el.getAttribute("data-en");
+  });
+  document.getElementById("langToggle").textContent = LANG === "zh" ? "EN" : "中文";
+  if (!navigator.serial) {
+    document.getElementById("go").disabled = true;
+    document.getElementById("notice").style.display = "block";
+  }
+})();
+</script>
+</body>
+</html>

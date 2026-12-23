@@ -53,6 +53,17 @@
       "desc": "PCBA/整机出厂固件烧录（整包镜像，从 0x0 起烧）",
       "desc_en": "Factory firmware flashing for PCBA / finished units (merged image from 0x0)",
       "path": "tools/qc-tool/"
+    },
+    {
+      "id": "esp-claw-nano-extension",
+      "name": "ESP-Claw 表情屏固件烧录",
+      "name_en": "ESP-Claw Expression Screen Firmware Flash",
+      "version": "1.0.0",
+      "target": "SunFounder Nano ESP32 Extension（ESP32-S3，16MB Flash / 8MB PSRAM）",
+      "target_en": "SunFounder Nano ESP32 Extension (ESP32-S3, 16MB flash / 8MB PSRAM)",
+      "desc": "ESP-Claw 表情屏首页 + AI 可调表情 + 拍照圆角预览；整包镜像从 0x0 烧录",
+      "desc_en": "ESP-Claw expression-screen home, Agent-callable expressions and rounded photo preview; merged image from 0x0",
+      "path": "tools/esp-claw-nano-extension/"
     }
   ]
 }
