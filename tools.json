@@ -56,13 +56,13 @@
     },
     {
       "id": "esp-claw-nano-extension",
-      "name": "ESP-Claw 表情屏固件烧录",
-      "name_en": "ESP-Claw Expression Screen Firmware Flash",
+      "name": "ESP-Claw for Nano ESP32 Extension",
+      "name_en": "ESP-Claw for Nano ESP32 Extension",
       "version": "1.0.0",
       "target": "SunFounder Nano ESP32 Extension（ESP32-S3，16MB Flash / 8MB PSRAM）",
       "target_en": "SunFounder Nano ESP32 Extension (ESP32-S3, 16MB flash / 8MB PSRAM)",
-      "desc": "ESP-Claw 表情屏首页 + AI 可调表情 + 拍照圆角预览；整包镜像从 0x0 烧录",
-      "desc_en": "ESP-Claw expression-screen home, Agent-callable expressions and rounded photo preview; merged image from 0x0",
+      "desc": "面向 Nano ESP32 Extension 的 ESP-Claw 固件：默认首页表情动画、AI 可调表情、圆角照片预览；整包镜像从 0x0 烧录",
+      "desc_en": "ESP-Claw firmware for the Nano ESP32 Extension: expression home, Agent-callable expressions and rounded photo preview; merged image from 0x0",
       "path": "tools/esp-claw-nano-extension/"
     }
   ]

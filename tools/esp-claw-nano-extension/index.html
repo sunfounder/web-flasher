@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ESP-Claw Expression Screen Firmware Flash</title>
+<title>ESP-Claw for Nano ESP32 Extension · Firmware Flash</title>
 <link rel="icon" type="image/png" href="../../favicon.png">
 <link rel="apple-touch-icon" href="../../favicon.png">
 <style>
@@ -62,14 +62,14 @@
 <div class="wrap">
 <div class="card">
   <div class="hero">
-    <button class="eye" id="eyeBtn" type="button" aria-label="Change expression preview"><img id="eyeImg" src="assets/eyes/happy.gif" width="112" height="112" alt="ESP-Claw expression screen preview"></button>
+    <button class="eye" id="eyeBtn" type="button" aria-label="Change expression preview"><img id="eyeImg" src="assets/eyes/happy.gif" width="112" height="112" alt="ESP-Claw expression preview"></button>
     <div>
-      <h2 data-en="ESP-Claw Expression Screen" data-zh="ESP-Claw 表情屏"></h2>
+      <h2 data-en="ESP-Claw for Nano ESP32 Extension" data-zh="ESP-Claw for Nano ESP32 Extension"></h2>
       <p class="ver" data-en="SunFounder Nano ESP32 Extension &middot; ESP32-S3 &middot; 16MB flash / 8MB PSRAM &middot; merged image from 0x0" data-zh="SunFounder Nano ESP32 Extension &middot; ESP32-S3 &middot; 16MB Flash / 8MB PSRAM &middot; 整包镜像，从 0x0 烧录"></p>
     </div>
   </div>
 
-  <p class="lede" data-en="An ESP-Claw example firmware for the SunFounder Nano ESP32 Extension. The default home screen is an animated expression display: the Agent can switch faces, and after it takes a photo the photo appears in a rounded card above the smaller eyes until your next question." data-zh="给 SunFounder Nano ESP32 Extension 的 ESP-Claw 示例固件：默认首页是一个会动的表情屏，Agent 可以切换表情；拍完照后照片会显示在上方的圆角预览里，眼睛自动缩小让到下方，下次提问时消失。"></p>
+  <p class="lede" data-en="An ESP-Claw example firmware for the SunFounder Nano ESP32 Extension. The default home screen shows animated expressions: the Agent can switch faces, and after it takes a photo the photo appears in a rounded card above the smaller eyes until your next question." data-zh="给 SunFounder Nano ESP32 Extension 的 ESP-Claw 示例固件：默认首页是一套会动的表情动画，Agent 可以切换表情；拍完照后照片会显示在上方的圆角预览里，眼睛自动缩小让到下方，下次提问时消失。"></p>
 
   <ol>
     <li data-en="Connect the <b>Nano ESP32 Extension</b> to your computer with a USB data cable. Close any serial monitor or other program that holds the port." data-zh="用 USB 数据线把 <b>Nano ESP32 Extension</b> 连到电脑；关掉占用串口的串口监视器或其他程序。"></li>
@@ -129,7 +129,7 @@
   </details>
   <details>
     <summary data-en="What does &quot;Otto&quot; refer to?" data-zh="页面上提到的 Otto 是什么？"></summary>
-    <p data-en="The product name of this firmware is <b>ESP-Claw Expression Screen</b>. The 21 animation GIFs come from the MIT-licensed <a href='https://github.com/txp666/otto-emoji-gif-component' target='_blank' rel='noopener'>txp666/otto-emoji-gif-component</a>; Otto is only the name of that original art pack." data-zh="这个固件的产品名是 <b>ESP-Claw 表情屏</b>。21 个表情动画来自 MIT 许可的 <a href='https://github.com/txp666/otto-emoji-gif-component' target='_blank' rel='noopener'>txp666/otto-emoji-gif-component</a>；Otto 只是那套原始素材包的名字。"></p>
+    <p data-en="This firmware is called <b>ESP-Claw for Nano ESP32 Extension</b>. The 21 animation GIFs come from the MIT-licensed <a href='https://github.com/txp666/otto-emoji-gif-component' target='_blank' rel='noopener'>txp666/otto-emoji-gif-component</a>; Otto is only the name of that original art pack." data-zh="这个固件叫 <b>ESP-Claw for Nano ESP32 Extension</b>。21 个表情动画来自 MIT 许可的 <a href='https://github.com/txp666/otto-emoji-gif-component' target='_blank' rel='noopener'>txp666/otto-emoji-gif-component</a>；Otto 只是那套原始素材包的名字。"></p>
   </details>
 </div>
 <p class="foot" data-en="Source: sunfounder/esp-claw fork, feat/nano-esp32-extension (869b8dc)." data-zh="源码：sunfounder/esp-claw fork，feat/nano-esp32-extension 分支（869b8dc）。"></p>
@@ -322,7 +322,7 @@ showEye("happy");
 <script>
 (function () {
   document.documentElement.lang = LANG === "zh" ? "zh-CN" : "en";
-  document.title = T("ESP-Claw Expression Screen Firmware Flash", "ESP-Claw 表情屏 固件烧录");
+  document.title = T("ESP-Claw for Nano ESP32 Extension · Firmware Flash", "ESP-Claw for Nano ESP32 Extension · 固件烧录");
   document.querySelectorAll("[data-en][data-zh]").forEach(function (el) {
     el.innerHTML = LANG === "zh" ? el.getAttribute("data-zh") : el.getAttribute("data-en");
   });
